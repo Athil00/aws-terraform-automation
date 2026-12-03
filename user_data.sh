@@ -1,5 +1,5 @@
-
 #!/bin/bash
+set -e
 
 # Update package lists
 apt-get update -y
@@ -8,8 +8,7 @@ apt-get update -y
 apt-get install -y nginx
 
 # Start and enable Nginx
-systemctl start nginx
-systemctl enable nginx
+systemctl enable --now nginx
 
 # Create custom landing page
 cat > /var/www/html/index.html <<'EOF'

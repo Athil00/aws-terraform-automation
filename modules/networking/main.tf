@@ -83,6 +83,14 @@ resource "aws_security_group" "web" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  ingress {
+    description     = "Allow SSH from EC2 Instance Connect"
+    from_port       = 22
+    to_port         = 22
+    protocol        = "tcp"
+    prefix_list_ids = ["pl-0fa83cebf909345ca"]
+  }
+
   egress {
     from_port   = 0
     to_port     = 0

@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
   id-token: write
+  
+env:
+  TF_VAR_ami_id: ${{ vars.AMI_ID }}
 
 jobs:
   terraform-plan:
